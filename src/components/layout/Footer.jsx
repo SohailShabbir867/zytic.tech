@@ -19,7 +19,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div className="md:col-span-7 grid grid-cols-2 gap-8">
               {FOOTER_COLUMNS.map((column) => (
                 <div key={column.heading}>
                   <h3 className="text-[13px] font-semibold text-[var(--text-ink)]">
