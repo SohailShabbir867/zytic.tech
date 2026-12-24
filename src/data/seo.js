@@ -17,10 +17,6 @@ export const SEO_PAGES = {
     title: 'About Zytic | Software & Design Studio',
     description: 'Get to know Zytic, a software and design studio helping marketing agencies improve client workflows.',
   },
-  '/insights': {
-    title: 'Agency CRM, AI & Design Insights | Zytic',
-    description: 'Read practical notes on agency CRM systems, AI agents, SaaS products and design.',
-  },
   '/contact': {
     title: 'Contact Zytic | Plan Your Software Project',
     description: 'Tell Zytic about your CRM, automation, SaaS or design project and prepare an inquiry for a discovery call.',
