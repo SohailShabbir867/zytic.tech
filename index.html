@@ -4,11 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zytic — Software &amp; Design Studio for Marketing Agencies</title>
-    <meta
-      name="description"
-      content="Zytic designs and builds custom CRMs, SaaS platforms, AI automations and brand identities for marketing agencies."
-    />
+    <!--page-metadata-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
     <script>
       try {
         if (localStorage.getItem('zytic-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -16,8 +14,7 @@
     </script>
   </head>
   <body class="antialiased">
-    <noscript>Zytic builds custom CRM dashboards, AI agents, workflow automation and design for marketing agencies. This website requires JavaScript to display its pages. Contact us at hello@zytic.studio.</noscript>
-    <div id="root"></div>
+    <div id="root"><!--page-content--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
