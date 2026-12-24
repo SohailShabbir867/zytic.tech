@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import {
-  siZapier, siN8n, siMake, siHubspot, siAirtable, siSlack, siNotion, siGooglesheets,
+  siZapier, siN8n, siMake, siHubspot, siAirtable, siWebflow, siNotion, siGooglesheets,
   siReact, siNextdotjs, siTypescript, siNodedotjs, siWordpress, siFigma,
   siPostgresql, siStripe,
 } from 'simple-icons';
 import '../../styles/technology-banner.css';
 
 const ROWS = [
-  [siZapier, siN8n, siMake, siHubspot, siAirtable, siSlack, siNotion, siGooglesheets],
+  [siZapier, siN8n, siMake, siHubspot, siAirtable, siWebflow, siNotion, siGooglesheets],
   [siReact, siNextdotjs, siTypescript, siNodedotjs, siWordpress, siFigma, siPostgresql, siStripe],
 ];
 const DARK_ICONS = new Set(['nextdotjs', 'notion']);
