@@ -1,6 +1,6 @@
 # Search setup
 
-The production build generates page-specific HTML titles, descriptions and social sharing metadata for the five public routes. Client-side navigation updates the same metadata.
+The production build generates page-specific HTML titles, descriptions and social sharing metadata for the six public routes. Client-side navigation updates the same metadata.
 
 Set `VITE_SITE_URL` to the verified public site origin before running `npm run build`, for example `https://example.com`. The value must contain only the scheme and host. When set, the build writes canonical and Open Graph URLs, organization structured data on the home page, `sitemap.xml`, and a sitemap reference in `robots.txt`. Without it, those URLs are omitted to avoid pointing search engines to an unverified domain.
 
