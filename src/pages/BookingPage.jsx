@@ -7,6 +7,13 @@ import '../styles/booking.css';
 const calLink = 'sohail-shabbir-mnrcua/30min';
 const calendarOptions = { layout: 'month_view' };
 const namespace = 'zytic-discovery';
+// Cal.com renders the form in its own frame. These theme variables keep
+// the controls readable and give the notes field more room on both themes.
+const calendarSizing = {
+  spacing: 'clamp(0.3rem, 1.7vw, 0.375rem)',
+  'text-base': '1.125rem',
+  'text-sm': '1.0625rem',
+};
 
 function keepCalendarAutoSized(event) {
   // Cal sizes this frame to its content. A second document scrollbar can
@@ -27,8 +34,8 @@ export default function BookingPage() {
         theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
         hideEventTypeDetails: !showDetails,
         cssVarsPerTheme: {
-          light: { 'cal-brand': '#bb3509', 'cal-brand-text': '#ffffff' },
-          dark: { 'cal-brand': '#ff966c', 'cal-brand-text': '#191b19' },
+          light: { ...calendarSizing, 'cal-brand': '#bb3509', 'cal-brand-text': '#ffffff' },
+          dark: { ...calendarSizing, 'cal-brand': '#ff966c', 'cal-brand-text': '#191b19' },
         },
       });
       applyTheme();
