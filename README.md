@@ -8,4 +8,4 @@ Run `npm ci` and then `npm run dev`. Run `npm run build` to create the productio
 
 ## Search configuration
 
-Before building for production, set `VITE_SITE_URL` to the verified public origin. See [search setup](docs/search-setup.md) for canonical URLs, sitemap, and hosting details.
+The production build uses `https://zytic.tech` for canonical URLs and the sitemap. See [search setup](docs/search-setup.md) for deployment and Search Console checks.
