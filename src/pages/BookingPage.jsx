@@ -8,6 +8,14 @@ const calLink = 'sohail-shabbir-mnrcua/30min';
 const calendarOptions = { layout: 'month_view' };
 const namespace = 'zytic-discovery';
 
+function keepCalendarAutoSized(event) {
+  // Cal sizes this frame to its content. A second document scrollbar can
+  // change the available width and trigger another resize at fractional zoom.
+  if (event.target instanceof HTMLIFrameElement) {
+    event.target.setAttribute('scrolling', 'no');
+  }
+}
+
 export default function BookingPage() {
   const [showDetails, setShowDetails] = useState(false);
   useEffect(() => {
@@ -55,7 +63,7 @@ export default function BookingPage() {
             <p><span>Your host</span><strong>Sohail Shabbir</strong></p>
           </div>
         </section>
-        <section className="booking-scheduler" aria-labelledby="scheduler-title">
+        <section className="booking-scheduler" aria-labelledby="scheduler-title" onLoadCapture={keepCalendarAutoSized}>
           <header className="booking-toolbar">
             <span className="booking-calendar-icon"><CalendarDays size={24} aria-hidden="true" /></span>
             <div><h2 id="scheduler-title">Schedule your call</h2>
