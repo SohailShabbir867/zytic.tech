@@ -1,0 +1,86 @@
+.technology-banner {
+  border-top: 1px solid var(--border-strong);
+  padding-block: clamp(46px, 5vw, 72px);
+}
+.technology-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3vw, 42px);
+}
+.technology-eyebrow {
+  color: var(--color-brand-deep);
+  font: 650 11px/1.4 Inter, sans-serif;
+  letter-spacing: .14em;
+}
+.technology-heading h2 {
+  margin-top: 12px;
+  font: 730 clamp(30px, 3.5vw, 48px)/1.1 Inter, sans-serif;
+  letter-spacing: -.05em;
+}
+.technology-heading h2 span { color: var(--color-brand-deep); }
+.technology-heading > div > p:last-child {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.technology-pause {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  color: var(--text-ink);
+  font-size: 12px;
+  font-weight: 650;
+  transition: background .2s, border-color .2s;
+}
+.technology-pause:hover { background: var(--bg-card); border-color: var(--color-brand); }
+.technology-rows { display: grid; gap: 12px; margin-inline: -8px; }
+.technology-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+.technology-track, .technology-track ul { display: flex; align-items: center; width: max-content; }
+.technology-track { animation: technology-scroll 42s linear infinite; }
+.technology-track.reverse { animation-direction: reverse; animation-duration: 48s; }
+.technology-rows.is-paused .technology-track,
+.technology-rows:focus-within .technology-track,
+.technology-mask:hover .technology-track { animation-play-state: paused; }
+.technology-track li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 14px 22px;
+  margin-inline: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-ink);
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.technology-track svg { flex: none; width: 28px; height: 28px; }
+[data-theme=dark] .technology-track .technology-dark-icon { color: #f8f8f8 !important; }
+@keyframes technology-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 600px) {
+  .technology-heading { align-items: start; }
+  .technology-heading > div > p:last-child { font-size: 14px; }
+  .technology-pause { width: 44px; height: 44px; padding: 0; }
+  .technology-pause span { display: none; }
+  .technology-track li { min-height: 60px; padding: 12px 16px; font-size: 14px; }
+  .technology-track svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .technology-pause, .technology-track ul[aria-hidden=true] { display: none; }
+  .technology-mask { overflow-x: auto; scrollbar-width: thin; mask-image: none; }
+  .technology-track, .technology-track.reverse { animation: none; }
+}
