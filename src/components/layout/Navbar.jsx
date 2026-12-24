@@ -57,7 +57,7 @@ export default function Navbar() {
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Button to="/contact" className="call-btn">Book a <span className="call-long">discovery </span>call</Button>
+          <Button to="/book" className="call-btn">Book a <span className="call-long">discovery </span>call</Button>
           <button className="menu-btn" type="button" ref={menuButton}
             aria-expanded={mobileOpen} aria-controls={mobileOpen ? "mobile-nav" : undefined}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
