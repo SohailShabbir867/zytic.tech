@@ -1,132 +1,93 @@
 import React from 'react';
-import PageHero from '../components/ui/PageHero';
-import Container from '../components/ui/Container';
+import { Box, Layers, PenTool, Users } from 'lucide-react';
 import Button from '../components/ui/Button';
 import MotionReveal from '../components/ui/MotionReveal';
-import CtaSection from '../components/home/CtaSection';
-import ServiceArt from '../components/services/ServiceArt';
-import { ABOUT_VALUES, TECH_STACK } from '../data/pagesContent';
+import { TECH_STACK } from '../data/pagesContent';
+import studioArt from '../assets/about-studio.webp';
+import '../styles/about.css';
 
-const STUDIO_STATS = [
-  { value: '4 pillars', label: 'CRM, SaaS, AI Agents & Design' },
-  { value: 'Weekly', label: 'Live shippable sprint demos' },
-  { value: '100%', label: 'Codebase & Figma ownership' },
-  { value: '24/7', label: 'Automated workflow reliability' },
+const PRINCIPLES = [
+  {
+    number: '01',
+    title: 'Make it useful',
+    description: 'Build tools that solve real problems and help teams get more done with less friction.',
+    icon: Layers,
+  },
+  {
+    number: '02',
+    title: 'Work together',
+    description: 'Keep your team involved through the decisions, feedback and details that shape the work.',
+    icon: Users,
+  },
+  {
+    number: '03',
+    title: 'Build to last',
+    description: 'Create thoughtful software that can grow with your agency and adapt to what comes next.',
+    icon: Box,
+  },
+  {
+    number: '04',
+    title: 'Make it yours',
+    description: 'Shape your software and visual identity around the way your team and clients work.',
+    icon: PenTool,
+  },
 ];
 
 export default function AboutPage() {
   return (
-    <div>
-      <PageHero
-        art="studio"
-        eyebrow="About Zytic"
-        titleTop="A studio built"
-        titleAccent="for agencies."
-        description="Our designers and engineers work together on your dashboards, automations and brand, from the first sketch through launch."
-      >
-        <div className="flex flex-wrap gap-3">
-          <Button to="/contact" variant="primary" size="md">
-            Talk to us
-          </Button>
-          <Button to="/work" variant="secondary" size="md">
-            Explore our work
-          </Button>
+    <div className="about-page">
+      <section className="about-hero about-wrap">
+        <div className="about-hero-copy">
+          <p className="about-overline">About Zytic</p>
+          <h1>Good ideas deserve better <span>software.</span></h1>
+          <p>We bring strategy, design and engineering together to help agencies do their best work.</p>
+          <div className="about-hero-actions">
+            <Button to="/contact">Talk to us</Button>
+            <Button to="/work" variant="secondary">Explore our work</Button>
+          </div>
         </div>
-      </PageHero>
-
-      {/* Studio story */}
-      <section className="py-16 sm:py-24 bg-[var(--bg-section)] border-b border-[var(--border-subtle)]">
-        <Container size="wide">
-          <div className="mx-auto max-w-[1240px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <MotionReveal className="lg:col-span-7">
-              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[var(--color-brand-deep)]">
-                Why we started Zytic
-              </p>
-              <h2 className="mt-3 font-display text-[30px] sm:text-[40px] font-extrabold tracking-editorial leading-[1.08] text-[var(--text-ink)]">
-                Agencies deserve software as sharp as the campaigns they run.
-              </h2>
-              <p className="mt-5 text-[15.5px] leading-[1.7] text-[var(--text-muted)]">
-                Marketing agencies move fast—launching campaigns, managing dozens of retainers, qualifying hundreds of leads, and proving ROI every single week. Yet most agencies are forced to run on bloated, disconnected SaaS tools that slow their teams down.
-              </p>
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-[var(--text-muted)]">
-                We founded Zytic to bridge engineering, AI automation, and graphic design under one roof—building bespoke CRMs, white-label SaaS platforms, autonomous n8n agents, and high-converting visual systems that agencies actually own.
-              </p>
-
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--border-subtle)]">
-                {STUDIO_STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <div className="font-display text-[22px] font-extrabold text-[var(--text-ink)]">
-                      {stat.value}
-                    </div>
-                    <div className="mt-1 text-[12px] text-[var(--text-subtle)] leading-snug">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </MotionReveal>
-
-            <MotionReveal delay={0.1} className="lg:col-span-5">
-              <ServiceArt id="saas" />
-            </MotionReveal>
-          </div>
-        </Container>
+        <div className="about-art">
+          <img src={studioArt} alt="Illustration of connected dashboard, code and design interfaces" width="1280" height="853" />
+        </div>
       </section>
 
-      {/* Operating Principles */}
-      <section className="py-20 sm:py-24 bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)]">
-        <Container size="wide">
-          <div className="mx-auto max-w-[1240px]">
-            <MotionReveal>
-              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[var(--color-brand-deep)]">
-                Principles
-              </p>
-              <h2 className="mt-2 font-display text-[30px] sm:text-[40px] font-extrabold tracking-editorial text-[var(--text-ink)]">
-                How we engineer every build.
-              </h2>
-            </MotionReveal>
-
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {ABOUT_VALUES.map((val, idx) => (
-                <MotionReveal key={val.number} delay={idx * 0.06}>
-                  <div className="h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7">
-                    <span className="font-mono text-[12px] font-bold text-[var(--color-brand-deep)]">
-                      {val.number}
-                    </span>
-                    <h3 className="mt-4 font-display text-[20px] font-bold text-[var(--text-ink)]">
-                      {val.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[var(--text-muted)]">
-                      {val.description}
-                    </p>
-                  </div>
-                </MotionReveal>
-              ))}
-            </div>
-
-            {/* Tech Stack Strip */}
-            <MotionReveal className="mt-14 pt-10 border-t border-[var(--border-subtle)]">
-              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[var(--text-subtle)] mb-4">
-                Core Technology &amp; Design Stack
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                {TECH_STACK.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 font-mono text-[12px] font-medium text-[var(--text-ink)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </MotionReveal>
+      <section className="about-story about-wrap" aria-labelledby="about-story-title">
+        <div className="about-story-art" aria-hidden="true" />
+        <div className="about-story-content">
+          <h2 id="about-story-title">Built for the work behind the work.</h2>
+          <div className="about-story-text">
+            <p>Agencies move fast, juggle complex work and need tools that support the way they work. That’s where we come in.</p>
+            <p>We design and build CRM dashboards, SaaS products, AI automation and brand systems that bring clarity and create room for bigger ideas.</p>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <div className="pt-16">
-        <CtaSection />
-      </div>
+      <section className="about-principles about-wrap" aria-labelledby="about-principles-title">
+        <h2 id="about-principles-title" className="about-principles-heading">How we work</h2>
+        <div className="about-principles-grid">
+          {PRINCIPLES.map(({ number, title, description, icon: Icon }, index) => (
+            <MotionReveal key={number} className="about-principle" delay={index * 0.06}>
+              <span className="about-number">{number}</span>
+              <Icon size={38} strokeWidth={1.5} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </MotionReveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-tech about-wrap" aria-labelledby="about-tech-title">
+        <p id="about-tech-title">Our technology &amp; design stack</p>
+        <ul>{TECH_STACK.map(tech => <li key={tech}>{tech}</li>)}</ul>
+      </section>
+
+      <section className="about-cta">
+        <div className="about-wrap">
+          <h2>Let’s build something useful.</h2>
+          <p>Tell us what you’re working on and where you’d like to go next.</p>
+          <Button to="/contact" variant="brand" size="lg">Book a discovery call</Button>
+        </div>
+      </section>
     </div>
   );
 }
