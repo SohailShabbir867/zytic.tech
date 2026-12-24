@@ -1,64 +1,53 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { NOT_FOUND_SEO, SEO_PAGES, SITE_NAME } from '../../data/seo';
-
-function setMeta(attribute, key, value) {
-  let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attribute, key);
-    document.head.appendChild(tag);
-  }
-  tag.content = value;
-}
+import { getMetaTags, getPageSeo, HOME_SCHEMA, SITE_ORIGIN } from '../../data/seo';
 
 export default function PageMetadata() {
   const { pathname } = useLocation();
+
   useEffect(() => {
-    const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-    const page = SEO_PAGES[path] || NOT_FOUND_SEO;
+    const page = getPageSeo(pathname);
     document.title = page.title;
-    setMeta('name', 'description', page.description);
-    setMeta('property', 'og:title', page.title);
-    setMeta('property', 'og:description', page.description);
-    setMeta('property', 'og:site_name', SITE_NAME);
-    setMeta('property', 'og:type', 'website');
-    setMeta('name', 'twitter:card', 'summary');
-    setMeta('name', 'twitter:title', page.title);
-    setMeta('name', 'twitter:description', page.description);
-    setMeta('name', 'robots', SEO_PAGES[path] ? 'index, follow' : 'noindex, follow');
-    const origin = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '');
-    let organization = document.getElementById('organization-schema');
-    if (origin && path === '/') {
-      if (!organization) {
-        organization = document.createElement('script');
-        organization.id = 'organization-schema';
-        organization.type = 'application/ld+json';
-        document.head.appendChild(organization);
+
+    for (const [attribute, key, value] of getMetaTags(page)) {
+      let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
+      if (!value) {
+        tag?.remove();
+        continue;
       }
-      organization.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: origin + '/',
-        description: SEO_PAGES['/'].description,
-      });
-    } else {
-      organization?.remove();
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.content = value;
     }
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (origin && SEO_PAGES[path]) {
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (page.canonical) {
       if (!canonical) {
         canonical = document.createElement('link');
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = origin + (path === '/' ? '/' : path);
-      setMeta('property', 'og:url', canonical.href);
+      canonical.href = page.canonical;
     } else {
       canonical?.remove();
-      document.querySelector('meta[property="og:url"]')?.remove();
+    }
+
+    let schema = document.getElementById('site-schema');
+    if (page.canonical === `${SITE_ORIGIN}/`) {
+      if (!schema) {
+        schema = document.createElement('script');
+        schema.id = 'site-schema';
+        schema.type = 'application/ld+json';
+        document.head.appendChild(schema);
+      }
+      schema.textContent = JSON.stringify(HOME_SCHEMA);
+    } else {
+      schema?.remove();
     }
   }, [pathname]);
+
   return null;
 }
