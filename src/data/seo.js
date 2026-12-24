@@ -21,6 +21,10 @@ export const SEO_PAGES = {
     title: 'Contact Zytic | Plan Your Software Project',
     description: 'Tell Zytic about your CRM, automation, SaaS or design project and prepare an inquiry for a discovery call.',
   },
+  '/book': {
+    title: 'Book a Discovery Call | Zytic',
+    description: 'Choose a time for a 30-minute discovery call with Zytic to discuss your software, automation or design project.',
+  },
 };
 
 export const NOT_FOUND_SEO = {
