@@ -8,11 +8,12 @@ import { NAV_ITEMS } from '../../data/navigation';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const [isDark, setIsDark] = useState(false);
   const menuButton = useRef(null);
   const location = useLocation();
 
   useEffect(() => setMobileOpen(false), [location]);
+  useEffect(() => setIsDark(document.documentElement.dataset.theme === 'dark'), []);
   useEffect(() => {
     if (!mobileOpen) return;
     function close(event) {
@@ -42,12 +43,14 @@ export default function Navbar() {
       )}
     </NavLink>
   ));
+  const home = <NavLink to="/" end onClick={() => setMobileOpen(false)}>Home</NavLink>;
 
   return (
     <header className="studio-header">
       <div className="studio-width header-content">
         <BrandLogo />
         <nav aria-label="Main navigation" className="desktop-nav">
+          {home}
           <Link to="/services">Services</Link>
           <Link to="/services#agency-fit">Solutions</Link>
           {links}
@@ -71,7 +74,7 @@ export default function Navbar() {
           <motion.nav id="mobile-nav" aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-            <Link to="/">Home</Link>
+            {home}
             <Link to="/services">Services</Link>
             <Link to="/services#agency-fit">Solutions</Link>
             {links}
