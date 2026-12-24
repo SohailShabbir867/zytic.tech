@@ -43,7 +43,7 @@ function StageDetails({ step, dismiss }) {
         <ul>
           {step.deliverables.map(item => <li key={item}><Check size={17} />{item}</li>)}
         </ul>
-        <Button to="/contact">Book a discovery call</Button>
+        <Button to="/book">Book a discovery call</Button>
       </div>
     </ReaderDialog>
   );
