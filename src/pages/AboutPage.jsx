@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Layers, PenTool, Users } from 'lucide-react';
 import Button from '../components/ui/Button';
 import MotionReveal from '../components/ui/MotionReveal';
-import { TECH_STACK } from '../data/pagesContent';
+import TechnologyBanner from '../components/ui/TechnologyBanner';
 import studioArt from '../assets/about-studio.webp';
 import '../styles/about.css';
 
@@ -76,10 +76,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-tech about-wrap" aria-labelledby="about-tech-title">
-        <p id="about-tech-title">Our technology &amp; design stack</p>
-        <ul>{TECH_STACK.map(tech => <li key={tech}>{tech}</li>)}</ul>
-      </section>
+      <TechnologyBanner />
 
       <section className="about-cta">
         <div className="about-wrap">
