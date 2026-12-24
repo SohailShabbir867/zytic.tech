@@ -3,11 +3,21 @@ import { Calculator } from 'lucide-react';
 import Container from '../ui/Container';
 import MotionReveal from '../ui/MotionReveal';
 
+const hoursPerClientPerWeek = 1.45;
+const workingWeeksPerYear = 50;
+const hourlyLaborCost = 35;
+const formatHours = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+const formatUsd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
 export default function AgencyPlaybookSection() {
   const [clientCount, setClientCount] = useState(16);
-  const weeklyHoursSaved = Math.round(clientCount * 1.45);
-  const annualHoursSaved = weeklyHoursSaved * 50;
-  const estimatedAnnualSavings = (annualHoursSaved * 65).toLocaleString();
+  const weeklyHoursSaved = clientCount * hoursPerClientPerWeek;
+  const annualHoursSaved = weeklyHoursSaved * workingWeeksPerYear;
+  const annualCapacityValue = annualHoursSaved * hourlyLaborCost;
 
   return (
     <section id="agency-fit" className="scroll-mt-[84px] border-y border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-24">
@@ -57,7 +67,7 @@ export default function AgencyPlaybookSection() {
                     Weekly time reclaimed
                   </p>
                   <p className="mt-3 font-display text-[32px] font-extrabold leading-none tracking-editorial text-[var(--text-ink)] tabular-nums sm:text-[40px]">
-                    {weeklyHoursSaved} hrs
+                    {formatHours.format(weeklyHoursSaved)} hrs
                   </p>
                   <p className="mt-2 text-[12px] leading-relaxed text-[var(--text-muted)]">
                     Across reporting, follow-ups, and onboarding
@@ -69,16 +79,18 @@ export default function AgencyPlaybookSection() {
                     Annual capacity value
                   </p>
                   <p className="mt-3 break-words font-display text-[32px] font-extrabold leading-none tracking-editorial tabular-nums sm:text-[40px]">
-                    ${estimatedAnnualSavings}
+                    {formatUsd.format(annualCapacityValue)}
                   </p>
                   <p className="mt-2 text-[12px] leading-relaxed text-white/70">
-                    {annualHoursSaved.toLocaleString()} estimated hours across the year
+                    {formatHours.format(annualHoursSaved)} estimated hours across the year
                   </p>
                 </div>
               </div>
             </div>
             <p className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-[11.5px] leading-relaxed text-[var(--text-subtle)]">
-              Planning estimate based on 1.45 hours per client each week and a $65 blended hourly cost. Actual results depend on your workflows and project scope.
+              Planning estimate based on {hoursPerClientPerWeek} hours saved per client each week,
+              {' '}{workingWeeksPerYear} working weeks, and a blended labor cost of {formatUsd.format(hourlyLaborCost)} USD per hour.
+              Actual results depend on your workflows and project scope.
             </p>
           </MotionReveal>
         </div>
