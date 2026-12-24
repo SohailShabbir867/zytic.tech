@@ -1,7 +1,6 @@
 export const NAV_ITEMS = [
   { label: 'Our work', to: '/work' },
   { label: 'About', to: '/about' },
-  { label: 'Insights', to: '/insights' },
   { label: 'Contact us', to: '/contact' },
 ];
 
@@ -29,7 +28,6 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: 'Our Work', to: '/work' },
       { label: 'About Zytic', to: '/about' },
-      { label: 'Insights & Playbooks', to: '/insights' },
       { label: 'Contact Us', to: '/contact' },
     ],
   },
