@@ -78,10 +78,6 @@
 .about-principle svg { margin-top: 18px; color: var(--text-ink); }
 .about-principle h3 { margin-top: 16px; font: 700 clamp(19px, 1.8vw, 25px)/1.2 Inter, sans-serif; letter-spacing: -.04em; }
 .about-principle p { margin-top: 10px; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-.about-tech { border-top: 1px solid var(--border-strong); padding-block: 30px 58px; }
-.about-tech > p { color: var(--text-muted); font-size: 12px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
-.about-tech ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.about-tech li { padding: 9px 13px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 13px; color: var(--text-muted); }
 .about-cta { overflow: hidden; background: #161618; color: #fff; position: relative; }
 .about-cta .about-wrap { position: relative; z-index: 1; padding-block: clamp(55px, 6vw, 90px); }
 .about-cta h2 { max-width: 620px; font: 740 clamp(36px, 4.5vw, 66px)/1.05 Inter, sans-serif; letter-spacing: -.055em; }
