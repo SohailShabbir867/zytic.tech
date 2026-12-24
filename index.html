@@ -6,15 +6,54 @@
     <title>Zytic — Software &amp; Design Studio for Marketing Agencies</title>
     <!--page-metadata-->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/loading-screen.css" />
     <noscript><style>#root [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style></noscript>
     <script>
       try {
         if (localStorage.getItem('zytic-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch {}
+      document.documentElement.classList.add('loading-enabled');
     </script>
   </head>
   <body class="antialiased">
+    <div id="site-loader" class="site-loader" role="status" aria-live="polite" aria-label="Loading Zytic">
+      <div class="loader-stage" aria-hidden="true">
+        <div class="loader-ring loader-ring--outer"></div>
+        <div class="loader-ring loader-ring--inner"></div>
+        <div class="loader-orbit"><span></span></div>
+        <div class="loader-emblem">
+          <span class="loader-bar"></span><span class="loader-bar"></span><span class="loader-bar"></span>
+        </div>
+        <div class="loader-shadow"></div>
+      </div>
+      <div class="loader-copy">
+        <span class="loader-brand">Zytic<span>.</span></span>
+        <span class="loader-label">Making space for what's next</span>
+        <span class="loader-progress" aria-hidden="true"><span></span></span>
+        <span class="loader-caption">Loading your experience</span>
+      </div>
+    </div>
     <div id="root"><!--page-content--></div>
+    <script>
+      (() => {
+        const started = performance.now();
+        let finished = false;
+        window.dismissZyticLoader = () => {
+          if (finished) return;
+          finished = true;
+          const loader = document.getElementById('site-loader');
+          if (!loader) return;
+          const delay = matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 0 : Math.max(0, 600 - (performance.now() - started));
+          setTimeout(() => {
+            loader.classList.add('is-finished');
+            loader.setAttribute('aria-hidden', 'true');
+            setTimeout(() => loader.remove(), 500);
+          }, delay);
+        };
+        setTimeout(window.dismissZyticLoader, 8000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
