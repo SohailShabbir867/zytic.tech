@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
 
           <div className="mt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12.5px] text-[var(--text-subtle)]">
-            <p>© {year} Zytic Studio. All rights reserved.</p>
+            <p>© <span suppressHydrationWarning>{year}</span> Zytic Studio. All rights reserved.</p>
             <p>Custom CRMs · AI Agents · SaaS · Graphic Design</p>
           </div>
         </div>
