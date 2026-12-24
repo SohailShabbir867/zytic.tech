@@ -1,4 +1,7 @@
 export const SITE_NAME = 'Zytic';
+export const SITE_ORIGIN = 'https://zytic.tech';
+export const SITE_IMAGE = `${SITE_ORIGIN}/social-preview.webp`;
+export const SITE_IMAGE_ALT = 'Zytic illustration of connected dashboard, code and design interfaces';
 
 export const SEO_PAGES = {
   '/': {
@@ -31,3 +34,51 @@ export const NOT_FOUND_SEO = {
   title: 'Page Not Found | Zytic',
   description: 'Find your way back to Zytic’s software and design services.',
 };
+
+export function getPageSeo(pathname) {
+  const path = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const page = SEO_PAGES[path];
+  return page
+    ? { ...page, canonical: SITE_ORIGIN + path, robots: 'index, follow' }
+    : { ...NOT_FOUND_SEO, canonical: null, robots: 'noindex, follow' };
+}
+
+export const HOME_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_ORIGIN}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_ORIGIN}/`,
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/favicon.svg`,
+      description: SEO_PAGES['/'].description,
+    },
+  ],
+};
+
+export function getMetaTags({ title, description, canonical, robots }) {
+  return [
+    ['name', 'description', description],
+    ['name', 'robots', robots],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:site_name', SITE_NAME],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:url', canonical],
+    ['property', 'og:image', canonical && SITE_IMAGE],
+    ['property', 'og:image:alt', canonical && SITE_IMAGE_ALT],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', canonical && SITE_IMAGE],
+    ['name', 'twitter:image:alt', canonical && SITE_IMAGE_ALT],
+  ];
+}
