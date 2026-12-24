@@ -82,7 +82,7 @@ export default function AboutPage() {
         <div className="about-wrap">
           <h2>Let’s build something useful.</h2>
           <p>Tell us what you’re working on and where you’d like to go next.</p>
-          <Button to="/contact" variant="brand" size="lg">Book a discovery call</Button>
+          <Button to="/book" variant="brand" size="lg">Book a discovery call</Button>
         </div>
       </section>
     </div>
