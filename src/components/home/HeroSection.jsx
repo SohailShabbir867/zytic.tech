@@ -19,7 +19,7 @@ export default function HeroSection() {
       </h1>
       <motion.p {...enter(0.18)}>Custom CRMs, AI automation and software for marketing agencies.</motion.p>
       <motion.div {...enter(0.24)}>
-        <Button to="/contact" size="lg">Book a discovery call</Button>
+        <Button to="/book" size="lg">Book a discovery call</Button>
       </motion.div>
     </section>
   );
