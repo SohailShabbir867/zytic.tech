@@ -1,9 +1,7 @@
 # Search setup
 
-The production build generates page-specific HTML titles, descriptions and social sharing metadata for the six public routes. Client-side navigation updates the same metadata.
+`npm run build` generates the six public pages with their content, titles, descriptions, canonical URLs, and social previews in the initial HTML. The homepage also includes WebSite and Organization structured data. The canonical origin is `https://zytic.tech`. The build generates a sitemap and lists it in `robots.txt`.
 
-Set `VITE_SITE_URL` to the verified public site origin before running `npm run build`, for example `https://example.com`. The value must contain only the scheme and host. When set, the build writes canonical and Open Graph URLs, organization structured data on the home page, `sitemap.xml`, and a sitemap reference in `robots.txt`. Without it, those URLs are omitted to avoid pointing search engines to an unverified domain.
+Publish `dist` to the host and attach the HTTPS domain. Cloudflare Pages serves extensionless routes from the generated `.html` files and uses `404.html` for missing URLs. The build includes a permanent redirect from the former Solutions route to the matching Services section. On other hosts, configure equivalent clean URLs, the redirect, and an HTTP 404 response for unknown paths. Redirect any active HTTP or www aliases to `https://zytic.tech`.
 
-Configure hosting so each route serves its generated `index.html` and existing client-side paths can be refreshed. Unknown paths should return an HTTP 404 using the host's 404 configuration. The application shows a not-found page and adds a noindex directive, but an SPA fallback alone can still return HTTP 200.
-
-After deployment, verify the production domain in Google Search Console, inspect important pages and submit the sitemap. The site currently renders page content with JavaScript, so confirm the rendered page in URL Inspection. Work details currently open in dialogs rather than separate indexable URLs.
+Once the domain resolves and the deployed pages return HTTP 200, add or verify the domain in [Google Search Console](https://search.google.com/search-console/), submit `https://zytic.tech/sitemap.xml`, and run URL Inspection on the homepage and Services page.
