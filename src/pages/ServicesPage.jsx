@@ -37,7 +37,7 @@ export default function ServicesPage() {
             className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2 text-[13px] font-semibold text-[var(--text-ink)] transition-colors hover:border-[#DF4619] hover:text-[var(--color-brand-deep)]"
           >
             <span className="font-mono text-[11px] text-[var(--color-brand-deep)]">05</span>
-            <span>By agency model</span>
+            <span>Capacity estimate</span>
           </a>
         </div>
       </PageHero>
