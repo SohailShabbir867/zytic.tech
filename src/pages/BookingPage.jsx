@@ -1,46 +1,75 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Clock, Globe, Video } from 'lucide-react';
+import Cal, { getCalApi } from '@calcom/embed-react';
+import { ArrowUpRight, CalendarDays, ChevronDown, ChevronRight, Globe2, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../styles/booking.css';
 
-const CAL_URL = 'https://cal.com/sohail-shabbir-mnrcua/30min';
+const calLink = 'sohail-shabbir-mnrcua/30min';
+const calendarOptions = { layout: 'month_view' };
+const namespace = 'zytic-discovery';
 
 export default function BookingPage() {
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-  );
-
+  const [showDetails, setShowDetails] = useState(false);
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    let active = true;
+    let observer;
+    getCalApi({ namespace }).then((cal) => {
+      if (!active) return;
+      const applyTheme = () => cal('ui', {
+        theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+        hideEventTypeDetails: !showDetails,
+        cssVarsPerTheme: {
+          light: { 'cal-brand': '#bb3509', 'cal-brand-text': '#ffffff' },
+          dark: { 'cal-brand': '#ff966c', 'cal-brand-text': '#191b19' },
+        },
+      });
+      applyTheme();
+      observer = new MutationObserver(applyTheme);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      active = false;
+      observer?.disconnect();
+    };
+  }, [showDetails]);
 
   return (
-    <section className="booking-page studio-width">
-      <div className="booking-intro">
-        <p className="kicker"><span className="signal-dot" />Book a discovery call</p>
-        <h1>Let’s make something <span>useful.</span></h1>
-        <p>Choose a time to tell us about your project. We’ll talk through your goals and the next steps together.</p>
-        <div className="booking-facts">
-          <span><Clock size={18} aria-hidden="true" />30 minutes</span>
-          <span><Video size={18} aria-hidden="true" />Google Meet</span>
-          <span><Globe size={18} aria-hidden="true" />Times shown in your local time zone</span>
-        </div>
-        <p className="booking-other">Prefer to send a project brief? <Link to="/contact">Contact us <ArrowUpRight size={15} aria-hidden="true" /></Link></p>
+    <div className="booking-page studio-width">
+      <nav className="booking-crumb" aria-label="Breadcrumb">
+        <Link to="/">Home</Link><ChevronRight size={14} aria-hidden="true" />
+        <span aria-current="page">Book a call</span>
+      </nav>
+      <div className="booking-desk">
+        <section className="booking-cover" aria-labelledby="booking-title">
+          <div className="booking-intro">
+            <p className="booking-location"><Video size={16} aria-hidden="true" />Google Meet</p>
+            <h1 id="booking-title">Discovery <em>call.</em></h1>
+            <p className="booking-summary">Tell us what you’re building or where your team gets stuck. We’ll talk through what to tackle first.</p>
+          </div>
+          <div className="booking-duration" aria-label="Call duration: 30 minutes" role="img">
+            <div className="booking-digits" aria-hidden="true"><span>3</span><span>0</span></div>
+            <span className="booking-unit" aria-hidden="true">minutes</span>
+          </div>
+          <div className="booking-host">
+            <span className="booking-monogram" aria-hidden="true">SS</span>
+            <p><span>Your host</span><strong>Sohail Shabbir</strong></p>
+          </div>
+        </section>
+        <section className="booking-scheduler" aria-labelledby="scheduler-title">
+          <header className="booking-toolbar">
+            <span className="booking-calendar-icon"><CalendarDays size={24} aria-hidden="true" /></span>
+            <div><h2 id="scheduler-title">Schedule your call</h2>
+              <button className="booking-details" type="button" aria-expanded={showDetails} aria-controls="booking-calendar"
+                onClick={() => setShowDetails((open) => !open)}>
+                <Globe2 size={15} aria-hidden="true" />Time zone &amp; details<ChevronDown size={14} aria-hidden="true" />
+              </button>
+            </div>
+            <a className="booking-external" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer">Cal.com <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+          </header>
+          <Cal id="booking-calendar" className="booking-widget" namespace={namespace} calLink={calLink} config={calendarOptions} />
+        </section>
       </div>
-
-      <div className="booking-card">
-        <iframe
-          title="Book a 30-minute discovery call with Zytic"
-          src={`${CAL_URL}?embed=true&layout=month_view&theme=${theme}`}
-          className="booking-frame"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-        <p className="booking-fallback">Calendar not loading? <a href={CAL_URL} target="_blank" rel="noopener noreferrer">Open Cal.com in a new tab <ArrowUpRight size={14} aria-hidden="true" /></a></p>
-      </div>
-    </section>
+      <p className="booking-contact">Prefer to write? <Link to="/contact">Send a project brief <ArrowUpRight size={15} aria-hidden="true" /></Link></p>
+    </div>
   );
 }
