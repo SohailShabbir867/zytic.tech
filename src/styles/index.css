@@ -3,7 +3,6 @@
 @import './hero.css';
 @import './showcase.css';
 @import './stories.css';
-@import './agency-fit.css';
 
 @tailwind base;
 @tailwind components;
