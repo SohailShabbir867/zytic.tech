@@ -15,15 +15,6 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    heading: 'Agency fit',
-    links: [
-      { label: 'Paid Media Agencies', to: '/services?agency=paid-media#agency-fit' },
-      { label: 'Outbound & Lead-Gen', to: '/services?agency=outbound#agency-fit' },
-      { label: 'Creative Studios', to: '/services?agency=creative#agency-fit' },
-      { label: 'Full-Service Agencies', to: '/services?agency=full-service#agency-fit' },
-    ],
-  },
-  {
     heading: 'Company',
     links: [
       { label: 'Our Work', to: '/work' },
