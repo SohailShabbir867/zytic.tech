@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import Navbar from './Navbar';
@@ -8,11 +8,13 @@ import ProjectGuide from './ProjectGuide';
 import { EDITORIAL_EASE } from '../ui/MotionReveal';
 import PageMetadata from './PageMetadata';
 
+const useScrollLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export default function MainLayout() {
   const { pathname, hash, key } = useLocation();
   const reduced = useReducedMotion();
 
-  useLayoutEffect(() => {
+  useScrollLayoutEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
