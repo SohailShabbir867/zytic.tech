@@ -1,0 +1,53 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f9f9f6;
+  --bg-section: #f6f5f1;
+  --bg-card: #fff;
+  --bg-card-subtle: #f4f3ee;
+  --border-subtle: #e8e6df;
+  --border-strong: #d6d4ce;
+  --text-ink: #191b19;
+  --text-muted: #56565a;
+  --text-subtle: #68686d;
+  --color-brand: #f55720;
+  --color-brand-dark: #cf3a08;
+  --color-brand-deep: #bb3509;
+  --color-brand-light: #ffa27d;
+  --color-brand-tint: #ff59190e;
+  --nav-bg: #f9f9f6ef;
+  --glow: #ffb07980;
+  --dots: #af693e3b;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #111113;
+  --bg-section: #19191b;
+  --bg-card: #202023;
+  --bg-card-subtle: #2b2b2e;
+  --border-subtle: #333336;
+  --border-strong: #48484a;
+  --text-ink: #f9f8f6;
+  --text-muted: #c8c6c5;
+  --text-subtle: #a9a7a6;
+  --color-brand: #ff6937;
+  --color-brand-deep: #ff966c;
+  --color-brand-tint: #ff60211c;
+  --nav-bg: #111113ec;
+  --glow: #fc51145c;
+  --dots: #ffa57044;
+}

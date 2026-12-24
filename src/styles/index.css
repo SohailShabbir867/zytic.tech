@@ -1,0 +1,100 @@
+@import './tokens.css';
+@import './studio.css';
+@import './hero.css';
+@import './showcase.css';
+@import './stories.css';
+@import './agency-fit.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  ::selection {
+    background-color: rgba(223, 70, 25, 0.22);
+    color: #141414;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .animate-bar-grow {
+    transform-origin: center bottom;
+    animation: crm-bar-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-toast-rise {
+    animation: crm-toast-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .text-brand-editorial {
+    color: var(--color-brand);
+  }
+}
+
+@keyframes crm-bar-grow {
+  from {
+    opacity: 0.55;
+    transform: scaleY(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes crm-toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
